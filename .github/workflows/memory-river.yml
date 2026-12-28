@@ -1,0 +1,35 @@
+name: Memory river
+
+# Redraws the header from the last 20 weeks of contributions and
+# refreshes two lines of the handoff in the README, once a day.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/memory-river.yml"
+      - ".github/scripts/memory_river.py"
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Draw
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+        run: python3 .github/scripts/memory_river.py
+      - name: Commit and push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add mozuk README.md
+          if git commit -m "Redraw the memory river"; then
+            git push
+          fi
