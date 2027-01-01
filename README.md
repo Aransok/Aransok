@@ -10,7 +10,7 @@
 With Mozuk, every new Claude Code session starts with a note like this, so you never explain your project twice. This one is about me:
 
 ```text
-mozuk handoff: last worked 2026-12-31
+mozuk handoff: last worked 2027-01-01
 last task: released Mozuk 0.1.0a6
 decision: plain Python, no frameworks
 decision: history stays on my disk
